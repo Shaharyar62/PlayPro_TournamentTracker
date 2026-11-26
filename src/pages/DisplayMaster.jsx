@@ -245,7 +245,9 @@ const SLIDER_GROUPS = [
 
 function shownSettingValue(key, value) {
   if (typeof value !== "number" || !Number.isFinite(value)) return value;
-  if (key === "sponsorH" || key === "courtNameSize") return Math.round(value);
+  if (key === "sponsorH" || key === "courtNameSize" || key === "fontSetScore") {
+    return Math.round(value);
+  }
   if (key === "headerPaddingVw" || key === "marginHVw") {
     return Math.round(value * 2) / 2;
   }
@@ -555,6 +557,47 @@ const DisplayMaster = () => {
 
         {/* Slider groups */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div
+            className="md:col-span-2 rounded-xl p-5"
+            style={{
+              backgroundColor: "#161b22",
+              border: "1px solid #30363d",
+            }}
+          >
+            <h2 className="flex items-center gap-2 text-sm font-bold text-white mb-2 uppercase tracking-widest">
+              <span>▭</span>
+              Multi Court Live — 2 Cards
+            </h2>
+            <p className="text-xs text-gray-500 mb-4 leading-relaxed">
+              Side by side, or one above the other. This changes the live
+              screen only when it is showing exactly 2 cards. Any other number
+              of cards keeps the current layout.
+            </p>
+            <div className="flex gap-2">
+              {[
+                ["horizontal", "Horizontal"],
+                ["vertical", "Vertical"],
+              ].map(([value, label]) => {
+                const selected = (settings.pairLayout ?? "horizontal") === value;
+                return (
+                  <button
+                    key={value}
+                    type="button"
+                    disabled={!slidersEnabled}
+                    onClick={() => updateSetting("pairLayout", value)}
+                    className="px-4 py-2 rounded-lg text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
+                    style={{
+                      backgroundColor: selected ? "#1e2d0e" : "#21262d",
+                      color: selected ? "#aacb32" : "#8b949e",
+                      border: `1px solid ${selected ? "#aacb32" : "#30363d"}`,
+                    }}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
           {SLIDER_GROUPS.map((group) => (
             <div
               key={group.label}
@@ -592,6 +635,7 @@ const DisplayMaster = () => {
             </h2>
             <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
               {Object.entries(settings).map(([key, val]) => {
+                if (typeof val !== "number") return null;
                 const allSliders = SLIDER_GROUPS.flatMap((g) => g.sliders);
                 const cfg = allSliders.find((s) => s.key === key);
                 const shown = shownSettingValue(key, val);

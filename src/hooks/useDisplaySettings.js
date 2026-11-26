@@ -26,9 +26,11 @@ export const DEFAULT_SETTINGS = {
   fontTodayCourt: 36, // px  --display-today-court
   fontTodayBadge: 18, // px  --display-today-badge (CURRENT / UPCOMING)
   fontTodayTeam: 24, // px  --display-today-team (team names and VS)
+  // Multi-court live, exactly 2 cards. Other card counts ignore this.
+  pairLayout: "horizontal",
 };
 
-function mergeSettings(settings) {
+export function mergeSettings(settings) {
   const merged = { ...DEFAULT_SETTINGS, ...(settings || {}) };
   const unpacked = unpackScoreTableSizes(merged.sponsorH);
   if (unpacked) {
@@ -48,7 +50,25 @@ function mergeSettings(settings) {
     merged.fontTodayBadge = today.fontTodayBadge;
     merged.fontTodayTeam = today.fontTodayTeam;
   }
+  merged.pairLayout = unpackPairLayout(merged.fontSetScore);
   return merged;
+}
+
+// Vertical stack rides as +0.001 on set-score size. 80.001px still renders
+// as 80px. An integer means horizontal, which is the existing 2-card layout.
+function unpackPairLayout(fontSetScore) {
+  if (typeof fontSetScore !== "number" || !Number.isFinite(fontSetScore)) {
+    return "horizontal";
+  }
+  const flag = Math.round((fontSetScore - Math.round(fontSetScore)) * 1000);
+  return flag === 1 ? "vertical" : "horizontal";
+}
+
+function packPairLayout(settings) {
+  const next = { ...settings };
+  const base = Math.round(next.fontSetScore);
+  next.fontSetScore = next.pairLayout === "vertical" ? base + 0.001 : base;
+  return next;
 }
 
 function nearestHalf(value) {
@@ -82,7 +102,7 @@ function unpackScoreTableSizes(sponsorH) {
   };
 }
 
-function packScoreTableSizes(settings) {
+export function packScoreTableSizes(settings) {
   const next = { ...settings };
   const base = Math.round(next.sponsorH);
   const atDefaults =
@@ -92,14 +112,18 @@ function packScoreTableSizes(settings) {
     next.fontScoreTableScore === DEFAULT_SETTINGS.fontScoreTableScore;
   if (atDefaults) {
     next.sponsorH = base;
-    return packTodayMatchSizes(packLogoTop(packScoreTableRank(next)));
+    return packPairLayout(
+      packTodayMatchSizes(packLogoTop(packScoreTableRank(next))),
+    );
   }
   const cat = next.fontScoreTableCategory;
   const header = next.fontScoreTableHeader;
   const team = next.fontScoreTableTeam;
   const score = next.fontScoreTableScore;
   next.sponsorH = base + cat / 1000 + header / 1e6 + team / 1e9 + score / 1e12;
-  return packTodayMatchSizes(packLogoTop(packScoreTableRank(next)));
+  return packPairLayout(
+    packTodayMatchSizes(packLogoTop(packScoreTableRank(next))),
+  );
 }
 
 function packScoreTableRank(settings) {
@@ -176,7 +200,12 @@ export function applySettings(settings) {
   const s = mergeSettings(settings);
   const root = document.documentElement;
   root.style.setProperty("--font-game-score-lg", s.fontGameScore + "px");
-  root.style.setProperty("--font-score", s.fontSetScore + "px");
+  root.style.setProperty("--font-score", Math.round(s.fontSetScore) + "px");
+  if (s.pairLayout === "vertical") {
+    root.dataset.multiPair = "vertical";
+  } else {
+    delete root.dataset.multiPair;
+  }
   root.style.setProperty("--display-player-name-size", s.fontPlayerName + "px");
   root.style.setProperty("--font-3xl", s.fontHeaderLabel + "px");
   root.style.setProperty("--display-logo-header-h", s.logoHeaderH + "px");
