@@ -31,7 +31,13 @@ import { useDisplaySettings } from "../hooks/useDisplaySettings";
 import { getThemeForTournament } from "../const/tournamentThemeConfig";
 import "../assets/css/live-score-card.css";
 import "../assets/css/score-table.css";
-import { keepScoringState, isSuperTiebreakSet } from "../umpireScoring/utils/matchResultsHelper.js";
+import {
+  keepScoringState,
+  isSuperTiebreakSet,
+  getSetColumnCount,
+  getStbScore,
+  getScoreHeaderText,
+} from "../umpireScoring/utils/matchResultsHelper.js";
 
 const ZOOM_MIN = 0.1;
 const ZOOM_MAX = 2;
@@ -303,12 +309,7 @@ const SingleCourtDisplay = ({
     return parts.length > 0 ? parts : [raw];
   };
 
-  const getNumberOfSets = () => {
-    if (liveMatchData?.matchSettings?.numberOfSets) {
-      return liveMatchData.matchSettings.numberOfSets;
-    }
-    return 3;
-  };
+  const getNumberOfSets = () => getSetColumnCount(liveMatchData);
 
   const getSetScore = (teamIndex, setIndex) => {
     if (liveMatchData?.sets?.[setIndex.toString()]) {
@@ -333,6 +334,10 @@ const SingleCourtDisplay = ({
       if (isInTiebreak) {
         return liveMatchData[teamKey]?.tiebreakScore || 0;
       }
+
+      // Finished super tiebreak shows in the Score cell
+      const stbScore = getStbScore(liveMatchData, teamIndex);
+      if (stbScore !== null) return stbScore;
 
       // Calculate total advantage exchanges for golden point display
       const totalAdvantageExchanges =
@@ -368,11 +373,7 @@ const SingleCourtDisplay = ({
     return [];
   };
 
-  const getHeaderText = () => {
-    if (liveMatchData?.isInSuperTiebreak) return "SUPER TIE BREAK";
-    if (liveMatchData?.isInTiebreak) return "TIE BREAK";
-    return "SCORE";
-  };
+  const getHeaderText = () => getScoreHeaderText(liveMatchData);
 
   const scoreGridColumns = `minmax(0, 9fr) ${Array(getNumberOfSets())
     .fill("minmax(0, 1fr)")

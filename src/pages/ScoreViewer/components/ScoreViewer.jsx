@@ -1,6 +1,10 @@
 import React, { useState, useEffect, useRef } from "react";
 import io from "socket.io-client";
 import "./ScoreViewer.css";
+import {
+  getSetColumnCount,
+  getStbScore,
+} from "../../../umpireScoring/utils/matchResultsHelper.js";
 
 const ScoreViewer = ({ matchId, tournamentId, onClose }) => {
   const [matchData, setMatchData] = useState(null);
@@ -122,9 +126,12 @@ const ScoreViewer = ({ matchId, tournamentId, onClose }) => {
 
     const team = teamName === "Team 1" ? matchData.team1 : matchData.team2;
 
-    if (matchData.isInTiebreak) {
+    if (matchData.isInTiebreak || matchData.isInSuperTiebreak) {
       return team.tiebreakScore || 0;
     }
+
+    const stbScore = getStbScore(matchData, teamName === "Team 1" ? 1 : 2);
+    if (stbScore !== null) return stbScore;
 
     return formatScore(team.score || 0);
   };
@@ -198,7 +205,7 @@ const ScoreViewer = ({ matchId, tournamentId, onClose }) => {
     );
   }
 
-  const numberOfSets = matchData.matchSettings?.numberOfSets || 3;
+  const numberOfSets = getSetColumnCount(matchData);
   const isTiebreak = matchData.isInTiebreak;
   const isSuperTiebreak = matchData.isInSuperTiebreak;
 
@@ -249,6 +256,8 @@ const ScoreViewer = ({ matchId, tournamentId, onClose }) => {
               ? "SUPER TIEBREAK"
               : isTiebreak
               ? "TIEBREAK"
+              : getStbScore(matchData, 1) !== null
+              ? "STB"
               : "SCORE"}
           </div>
         </div>

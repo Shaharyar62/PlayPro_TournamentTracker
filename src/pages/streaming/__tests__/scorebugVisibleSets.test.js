@@ -92,7 +92,7 @@ describe("scorebug visible set columns", () => {
     ).toEqual(["S1", "S2"]);
   });
 
-  it("labels the third column STB in a two-set super tiebreak", () => {
+  it("keeps two set columns in a two-set super tiebreak", () => {
     expect(
       labels({
         matchSettings: {
@@ -104,9 +104,30 @@ describe("scorebug visible set columns", () => {
         team2: { sets: 1 },
         sets: {
           0: { team1Games: 6, team2Games: 4 },
-          1: { team1Games: 6, team2Games: 4 },
+          1: { team1Games: 4, team2Games: 6 },
         },
       })
-    ).toEqual(["S1", "S2", "STB"]);
+    ).toEqual(["S1", "S2"]);
+  });
+
+  it("shows a finished STB in the Score cell under an STB heading", () => {
+    const html = renderToStaticMarkup(
+      React.createElement(ScorebugOverlay, {
+        matchData,
+        liveMatchData: {
+          matchSettings: { numberOfSets: 2, numberOfGames: 6, matchFormat: 2 },
+          team1: { sets: 2 },
+          team2: { sets: 1 },
+          sets: {
+            0: { team1Games: 6, team2Games: 1 },
+            1: { team1Games: 1, team2Games: 6 },
+            2: { team1Games: 10, team2Games: 5, isSuperTiebreak: true },
+          },
+        },
+      })
+    );
+    expect(html).toContain("STB");
+    expect([...html.matchAll(/scorebug-set-label">([^<]+)/g)].map((m) => m[1])).toEqual(["S1", "S2"]);
+    expect(html).toMatch(/scorebug-points-score[^>]*>[\s\S]*?10/);
   });
 });

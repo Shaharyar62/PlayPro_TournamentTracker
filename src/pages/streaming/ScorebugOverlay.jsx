@@ -16,15 +16,14 @@ import {
   AnimatedWarning,
   useScoreChangeFlash,
 } from "./ScorebugAnimations.jsx";
-import { isSuperTiebreakSet } from "../../umpireScoring/utils/matchResultsHelper.js";
+import {
+  isSuperTiebreakSet,
+  getSetColumnCount,
+  getStbScore,
+  getScoreHeaderText,
+} from "../../umpireScoring/utils/matchResultsHelper.js";
 
-function getNumberOfSets(liveMatchData) {
-  if (liveMatchData?.matchSettings?.matchFormat === 2) return 3;
-  if (liveMatchData?.matchSettings?.numberOfSets) {
-    return liveMatchData.matchSettings.numberOfSets;
-  }
-  return 3;
-}
+const getNumberOfSets = getSetColumnCount;
 
 function isSetComplete(setIndex, liveMatchData) {
   const set = liveMatchData?.sets?.[setIndex.toString()];
@@ -85,6 +84,9 @@ function getCurrentGameScore(teamIndex, liveMatchData, matchData) {
       return liveMatchData[teamKey]?.tiebreakScore || 0;
     }
 
+    const stbScore = getStbScore(liveMatchData, teamIndex);
+    if (stbScore !== null) return stbScore;
+
     const totalAdvantageExchanges =
       (liveMatchData.team1?.advantageCount || 0) +
       (liveMatchData.team2?.advantageCount || 0);
@@ -121,11 +123,7 @@ function getTeamWarnings(teamIndex, liveMatchData) {
   return [];
 }
 
-function getHeaderText(liveMatchData) {
-  if (liveMatchData?.isInSuperTiebreak) return "SUPER TIE BREAK";
-  if (liveMatchData?.isInTiebreak) return "TIE BREAK";
-  return "SCORE";
-}
+const getHeaderText = getScoreHeaderText;
 
 const ScorebugOverlay = ({ matchData, liveMatchData }) => {
   const setCount = getNumberOfSets(liveMatchData);

@@ -231,3 +231,26 @@ export const keepScoringState = (prev, apiMatch) => {
     : String(prev.matchId).replace(/^(dev|prod)_/, "") === String(apiMatch.id);
   return sameMatch ? prev : apiMatch;
 };
+
+/**
+ * Set columns on live score screens. A two-set + super tiebreak match shows
+ * only S1/S2; the STB lives in the Score cell (see getStbScore).
+ */
+export const getSetColumnCount = (liveMatchData) => {
+  if (liveMatchData?.matchSettings?.matchFormat === 2) return 2;
+  return liveMatchData?.matchSettings?.numberOfSets || 3;
+};
+
+/** Finished super tiebreak score for the Score cell, or null if none. */
+export const getStbScore = (liveMatchData, teamIndex) => {
+  const stb = liveMatchData?.sets?.["2"];
+  return stb?.isSuperTiebreak ? stb[`team${teamIndex}Games`] || 0 : null;
+};
+
+/** Heading over the Score cell. */
+export const getScoreHeaderText = (liveMatchData) => {
+  if (liveMatchData?.isInSuperTiebreak) return "SUPER TIE BREAK";
+  if (liveMatchData?.isInTiebreak) return "TIE BREAK";
+  if (getStbScore(liveMatchData, 1) !== null) return "STB";
+  return "SCORE";
+};

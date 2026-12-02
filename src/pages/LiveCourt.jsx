@@ -22,7 +22,13 @@ import { useDisplaySettings } from "../hooks/useDisplaySettings";
 import { useTournamentImages } from "../context/TournamentImagesContext";
 import "../assets/css/live-score-card.css";
 import "../assets/css/live-court.css";
-import { keepScoringState, isSuperTiebreakSet } from "../umpireScoring/utils/matchResultsHelper.js";
+import {
+  keepScoringState,
+  isSuperTiebreakSet,
+  getSetColumnCount,
+  getStbScore,
+  getScoreHeaderText,
+} from "../umpireScoring/utils/matchResultsHelper.js";
 const MatchScoreCard = () => {
   const [searchParams] = useSearchParams();
   const tournamentId = searchParams.get("tournamentId");
@@ -371,16 +377,7 @@ const MatchScoreCard = () => {
   };
 
   // Helper functions for JSON data binding
-  const getNumberOfSets = () => {
-    // For 2-sets + super tiebreak, show 3 set columns (SET 1, SET 2, STB)
-    if (liveMatchData?.matchSettings?.matchFormat === 2) {
-      return 3;
-    }
-    if (liveMatchData?.matchSettings?.numberOfSets) {
-      return liveMatchData.matchSettings.numberOfSets;
-    }
-    return 3; // Default
-  };
+  const getNumberOfSets = () => getSetColumnCount(liveMatchData);
 
   const getSetScore = (teamIndex, setIndex) => {
     if (liveMatchData?.sets?.[setIndex.toString()]) {
@@ -407,6 +404,10 @@ const MatchScoreCard = () => {
       if (isInTiebreak) {
         return liveMatchData[teamKey]?.tiebreakScore || 0;
       }
+
+      // Finished super tiebreak shows in the Score cell
+      const stbScore = getStbScore(liveMatchData, teamIndex);
+      if (stbScore !== null) return stbScore;
 
       // Calculate total advantage exchanges for golden point display
       const totalAdvantageExchanges =
@@ -460,11 +461,7 @@ const MatchScoreCard = () => {
     return [];
   };
 
-  const getHeaderText = () => {
-    if (liveMatchData?.isInSuperTiebreak) return "SUPER TIE BREAK";
-    if (liveMatchData?.isInTiebreak) return "TIE BREAK";
-    return "SCORE";
-  };
+  const getHeaderText = () => getScoreHeaderText(liveMatchData);
 
   const scoreGridColumns = `minmax(0, 9fr) ${Array(getNumberOfSets())
     .fill("minmax(0, 1fr)")
