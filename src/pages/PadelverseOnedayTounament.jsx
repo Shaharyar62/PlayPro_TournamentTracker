@@ -4,16 +4,18 @@ import { motion } from "framer-motion";
 import "../assets/css/home.css";
 import { useTournamentImages } from "../context/TournamentImagesContext";
 
-const TOURNAMENT_ID = "84";
+const TOURNAMENT_ID = "124";
 const COURT_DISPLAY_ID = "84";
 const MULTI_COURT_LIVE_DISPLAY_ID = "841";
 const MULTI_COURT_SCHEDULE_DISPLAY_ID = "842";
 const SCORE_TABLE_DISPLAY_ID = "843";
 const TODAY_MATCH_DISPLAY_ID = "844";
+// themeId keeps the old Padelverse (84) images/colours while data comes from 124
+const THEME_ID = "84";
 const BUTTON_COLOR = "#2e55b9";
 
 const COURT_IDS = "82,83,84,85";
-const SCORE_TABLE_TOURNAMENT_IDS = "313";
+const SCORE_TABLE_TOURNAMENT_IDS = "458";
 
 const COURTS = [
  
@@ -27,7 +29,7 @@ const PadelverseOnedayTounament = () => {
   const images = useTournamentImages();
 
   const courtPages = COURTS.map(({ courtId, name }) => ({
-    path: `/home/live-court?tournamentId=${TOURNAMENT_ID}&courtId=${courtId}&displayId=${COURT_DISPLAY_ID}`,
+    path: `/home/live-court?tournamentId=${TOURNAMENT_ID}&courtId=${courtId}&displayId=${COURT_DISPLAY_ID}&themeId=${THEME_ID}`,
     name,
     color: BUTTON_COLOR,
   }));
@@ -35,22 +37,22 @@ const PadelverseOnedayTounament = () => {
   const pages = [
     ...courtPages,
     {
-      path: `/home/multi-court-live?tournamentId=${TOURNAMENT_ID}&courtId=${COURT_IDS}&displayId=${MULTI_COURT_LIVE_DISPLAY_ID}`,
+      path: `/home/multi-court-live?tournamentId=${TOURNAMENT_ID}&courtId=${COURT_IDS}&displayId=${MULTI_COURT_LIVE_DISPLAY_ID}&themeId=${THEME_ID}`,
       name: "Multi Court Live",
       color: BUTTON_COLOR,
     },
     {
-      path: `/home/multi-court-schedule?masterTournamentId=${TOURNAMENT_ID}&courtId=${COURT_IDS}&displayId=${MULTI_COURT_SCHEDULE_DISPLAY_ID}`,
+      path: `/home/multi-court-schedule?masterTournamentId=${TOURNAMENT_ID}&courtId=${COURT_IDS}&displayId=${MULTI_COURT_SCHEDULE_DISPLAY_ID}&themeId=${THEME_ID}`,
       name: "Multi Court Schedule",
       color: BUTTON_COLOR,
     },
     {
-      path: `/home/score-table?tournamentIds=${SCORE_TABLE_TOURNAMENT_IDS}&groupDisplayTime=5&refreshInterval=10&tournamentId=${TOURNAMENT_ID}&displayId=${SCORE_TABLE_DISPLAY_ID}`,
+      path: `/home/score-table?tournamentIds=${SCORE_TABLE_TOURNAMENT_IDS}&groupDisplayTime=5&refreshInterval=10&tournamentId=${TOURNAMENT_ID}&displayId=${SCORE_TABLE_DISPLAY_ID}&themeId=${THEME_ID}`,
       name: "Score Table",
       color: BUTTON_COLOR,
     },
     {
-      path: `/home/today-match?tournamentId=${TOURNAMENT_ID}&displayId=${TODAY_MATCH_DISPLAY_ID}`,
+      path: `/home/today-match?tournamentId=${TOURNAMENT_ID}&displayId=${TODAY_MATCH_DISPLAY_ID}&themeId=${THEME_ID}`,
       name: "Today's Matches",
       color: BUTTON_COLOR,
     },

@@ -196,6 +196,14 @@ import chiniotiRight from "./fix/chinioti-right.png";
 import chiniotiSponsor1 from "./fix/chin1.png";
 import chiniotiSponsor2 from "./fix/chin2.png";
 
+import mmi3Bg from "./mmi3-bg.png";
+import mmi3Left from "./fix/mmi3-left.png";
+import mmi3Cup from "./fix/mmi3-center.png";
+import mmi3Right from "./fix/mmi3-right.png";
+import mmi3Sponsor1 from "./fix/mmi3-sponsor1.png";
+import mmi3Sponsor2 from "./fix/mmi3-sponsor2.png";
+import mmi3Sponsor3 from "./fix/mmi3-sponsor3.png";
+
 import igniteLeft from "./fix/ignite-left.png";
 import igniteCup from "./fix/ignite-center.png";
 import igniteBg from "./ignitebg.png";
@@ -422,6 +430,13 @@ export const ALL_IMAGES = {
   chiniotiRight,
   chiniotiSponsor1,
   chiniotiSponsor2,
+  mmi3Bg,
+  mmi3Left,
+  mmi3Cup,
+  mmi3Right,
+  mmi3Sponsor1,
+  mmi3Sponsor2,
+  mmi3Sponsor3,
   igniteLeft,
   igniteCup,
   igniteBg,
@@ -547,6 +562,13 @@ export const ImageConstants = {
   chiniotiRight,
   chiniotiSponsor1,
   chiniotiSponsor2,
+  mmi3Bg,
+  mmi3Left,
+  mmi3Cup,
+  mmi3Right,
+  mmi3Sponsor1,
+  mmi3Sponsor2,
+  mmi3Sponsor3,
   kfcPadelBg,
   kfcPadelRight,
   kfcPadelLeft,

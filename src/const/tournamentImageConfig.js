@@ -351,6 +351,16 @@ export const TOURNAMENT_IMAGES = {
     sponsor1: "chiniotiSponsor1",
     sponsor2: "chiniotiSponsor2",
   },
+  mmi3: {
+    leftLogo: "mmi3Left",
+    cupLogo: "mmi3Cup",
+    rightLogo: "mmi3Right",
+    playproWhite: "mmi3Right",
+    bg: "mmi3Bg",
+    sponsor1: "mmi3Sponsor1",
+    sponsor2: "mmi3Sponsor2",
+    sponsor3: "mmi3Sponsor3",
+  },
   87: {
     leftLogo: "tapmad",
     cupLogo: "ppllogo",
