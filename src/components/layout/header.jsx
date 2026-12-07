@@ -22,7 +22,7 @@ export const Header = () => {
       <div className="flex-1 flex justify-start items-center overflow-visible">
         {images.leftLogo && (
           <img
-            className="p-0"
+            className="p-0 header-side-logo"
             src={images.leftLogo}
             alt=""
             style={SIDE_LOGO_STYLE}
@@ -50,7 +50,7 @@ export const Header = () => {
       <div className="flex-1 flex justify-end items-center overflow-visible">
         {images.rightLogo && (
           <img
-            className="p-0"
+            className="p-0 header-side-logo"
             src={images.rightLogo}
             alt=""
             style={SIDE_LOGO_STYLE}

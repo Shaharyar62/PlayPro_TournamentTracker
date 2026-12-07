@@ -203,6 +203,9 @@ import mmi3Right from "./fix/mmi3-right.png";
 import mmi3Sponsor1 from "./fix/mmi3-sponsor1.png";
 import mmi3Sponsor2 from "./fix/mmi3-sponsor2.png";
 import mmi3Sponsor3 from "./fix/mmi3-sponsor3.png";
+import gamenightBg from "./gamenight-bg.png";
+import gamenightLeft from "./fix/gamenight-left.png";
+import gamenightCup from "./fix/gamenight-center.png";
 
 import igniteLeft from "./fix/ignite-left.png";
 import igniteCup from "./fix/ignite-center.png";
@@ -437,6 +440,9 @@ export const ALL_IMAGES = {
   mmi3Sponsor1,
   mmi3Sponsor2,
   mmi3Sponsor3,
+  gamenightBg,
+  gamenightLeft,
+  gamenightCup,
   igniteLeft,
   igniteCup,
   igniteBg,
@@ -569,6 +575,9 @@ export const ImageConstants = {
   mmi3Sponsor1,
   mmi3Sponsor2,
   mmi3Sponsor3,
+  gamenightBg,
+  gamenightLeft,
+  gamenightCup,
   kfcPadelBg,
   kfcPadelRight,
   kfcPadelLeft,

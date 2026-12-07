@@ -782,13 +782,6 @@ const TournamentStandings = () => {
 
             {/* Main content */}
             <div className="relative z-10    items-center justify-center min-h-screen">
-              <div
-                style={{ position: "absolute" }}
-                className="score-table-groups-tab text-[var(--color-gradient-text)] text-3xl font-bold px-6 py-2 rounded-lg rotate-[-90deg] top-[500px] left-[-40px]"
-              >
-                GROUPS
-              </div>
-
               <div className="w-full">
                 {/* Header with logos */}
 
@@ -833,6 +826,14 @@ const TournamentStandings = () => {
                     >
                       {currentTournament?.name || "Tournament"}
                     </div>
+                  </div>
+                  {/* Wrapper keeps the GROUPS tab centred on the cards at any zoom (it is outside the grid so :nth-child rules are unaffected) */}
+                  <div className="relative">
+                  <div
+                    style={{ position: "absolute" }}
+                    className="score-table-groups-tab text-[var(--color-gradient-text)] text-3xl font-bold px-6 py-2 rounded-lg rotate-[-90deg] top-1/2 -translate-y-1/2 left-[-40px] z-10"
+                  >
+                    GROUPS
                   </div>
                   <div
                     className="score-table-groups"
@@ -1140,6 +1141,7 @@ const TournamentStandings = () => {
                           </div>
                         );
                       })}
+                  </div>
                   </div>
                 </div>
               </div>

@@ -55,6 +55,7 @@ import Imd from "./pages/Imd";
 import FirstServe from "./pages/FirstServe";
 import Chinioti from "./pages/Chinioti";
 import Mmi3 from "./pages/Mmi3";
+import GameNight from "./pages/GameNight";
 import Ignite from "./pages/Ignite";
 import MultiClub from "./pages/MultiClub";
 import PadAzadiCup from "./pages/PadAzadiCup";
@@ -146,6 +147,7 @@ function App() {
                 <Route path="first-serve" element={<FirstServe />} />
                 <Route path="chinioti" element={<Chinioti />} />
                 <Route path="mmi3" element={<Mmi3 />} />
+                <Route path="game-night" element={<GameNight />} />
                 <Route path="ignite" element={<Ignite />} />
                 <Route path="multiclub" element={<MultiClub />} />
                 <Route path="pad-azadi-cup" element={<PadAzadiCup />} />
