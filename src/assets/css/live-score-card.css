@@ -530,12 +530,14 @@ html[data-multi-pair="vertical"]
 /* PPL only — hide court name + stage on live / multi-court live */
 :is(
     [data-tournament-theme="premier-padel-league"],
-    [data-tournament-theme="87"]
+    [data-tournament-theme="87"],
+    [data-tournament-theme="ppl-dec"]
   )
   .live-score-bottom-stage,
 :is(
     [data-tournament-theme="premier-padel-league"],
-    [data-tournament-theme="87"]
+    [data-tournament-theme="87"],
+    [data-tournament-theme="ppl-dec"]
   )
   .live-score-bottom-court {
   display: none;

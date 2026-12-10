@@ -28,6 +28,8 @@ export const DEFAULT_SETTINGS = {
   fontTodayTeam: 24, // px  --display-today-team (team names and VS)
   // Multi-court live, exactly 2 cards. Other card counts ignore this.
   pairLayout: "horizontal",
+  // Sponsor strip background. "" keeps the tournament theme colour.
+  sponsorBarColor: "",
 };
 
 export function mergeSettings(settings) {
@@ -51,7 +53,36 @@ export function mergeSettings(settings) {
     merged.fontTodayTeam = today.fontTodayTeam;
   }
   merged.pairLayout = unpackPairLayout(merged.fontSetScore);
+  merged.sponsorBarColor = unpackSponsorColor(merged.logoTeamSize);
   return merged;
+}
+
+/** "#abc", "abc", "#AABBCC" -> "#aabbcc"; anything else -> "" */
+export function normalizeHexColor(value) {
+  let hex = String(value ?? "").trim().replace(/^#/, "");
+  if (/^[0-9a-f]{3}$/i.test(hex)) hex = hex.replace(/./g, (c) => c + c);
+  return /^[0-9a-f]{6}$/i.test(hex) ? "#" + hex.toLowerCase() : "";
+}
+
+// Sponsor strip colour rides as (rgb + 1) / 1e8 on team logo size.
+// 70.16777216px still renders as 70px. An integer means "theme colour".
+function unpackSponsorColor(logoTeamSize) {
+  if (typeof logoTeamSize !== "number" || !Number.isFinite(logoTeamSize)) {
+    return "";
+  }
+  const code = Math.round((logoTeamSize - Math.round(logoTeamSize)) * 1e8);
+  if (code <= 0 || code > 0x1000000) return "";
+  return "#" + (code - 1).toString(16).padStart(6, "0");
+}
+
+function packSponsorColor(settings) {
+  const next = { ...settings };
+  const base = Math.round(next.logoTeamSize);
+  const color = normalizeHexColor(next.sponsorBarColor);
+  next.logoTeamSize = color
+    ? base + (parseInt(color.slice(1), 16) + 1) / 1e8
+    : base;
+  return next;
 }
 
 // Vertical stack rides as +0.001 on set-score size. 80.001px still renders
@@ -103,6 +134,10 @@ function unpackScoreTableSizes(sponsorH) {
 }
 
 export function packScoreTableSizes(settings) {
+  return packSponsorColor(packAllButSponsorColor(settings));
+}
+
+function packAllButSponsorColor(settings) {
   const next = { ...settings };
   const base = Math.round(next.sponsorH);
   const atDefaults =
@@ -210,7 +245,15 @@ export function applySettings(settings) {
   root.style.setProperty("--font-3xl", s.fontHeaderLabel + "px");
   root.style.setProperty("--display-logo-header-h", s.logoHeaderH + "px");
   root.style.setProperty("--display-logo-cup-h", s.logoCupH + "px");
-  root.style.setProperty("--display-logo-team-size", s.logoTeamSize + "px");
+  root.style.setProperty(
+    "--display-logo-team-size",
+    Math.round(s.logoTeamSize) + "px",
+  );
+  if (s.sponsorBarColor) {
+    root.style.setProperty("--display-sponsor-bar-bg", s.sponsorBarColor);
+  } else {
+    root.style.removeProperty("--display-sponsor-bar-bg");
+  }
   root.style.setProperty("--display-margin-h", nearestHalf(s.marginHVw) + "vw");
   root.style.setProperty("--display-margin-top", s.marginTopVh + "vh");
   root.style.setProperty("--display-logo-top", (s.logoTopVh ?? 0) + "vh");

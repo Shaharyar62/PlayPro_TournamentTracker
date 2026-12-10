@@ -144,6 +144,8 @@ import pplBg from "./pplbg.png";
 import tapmad from "./fix/tapmad.png";
 import pplSponsor from "./fix/ppl-sponser.png";
 import pplSponsor2 from "./fix/pplsponser2.png";
+import pplDecSponsor1 from "./fix/ppl-dec-sponsor1.png";
+import pplDecBg from "./ppl-dec-bg.png";
 
 import sindClubBg from "./sind-club-bg.png";
 import sindClubLeft from "./fix/sind-club-left.png";
@@ -390,6 +392,8 @@ export const ALL_IMAGES = {
   tapmad,
   pplSponsor,
   pplSponsor2,
+  pplDecSponsor1,
+  pplDecBg,
   sindClubLeft,
   sindClubCup,
   sindClubRight,

@@ -46,6 +46,7 @@ import KfcPadel from "./pages/KfcPadel";
 import Apccl from "./pages/Apccl";
 import AppChallenger from "./pages/AppChallenger";
 import PremierPadelLeague from "./pages/PremierPadelLeague";
+import PplDec from "./pages/PplDec";
 import SindClub from "./pages/SindClub";
 import CscPadel from "./pages/CscPadel";
 import SeniorPadel from "./pages/SeniorPadel";
@@ -138,6 +139,7 @@ function App() {
                   path="ppl"
                   element={<PremierPadelLeague />}
                 />
+                <Route path="ppl-dec" element={<PplDec />} />
                 <Route path="sind-club" element={<SindClub />} />
                 <Route path="csc-padel" element={<CscPadel />} />
                 <Route path="senior-padel" element={<SeniorPadel />} />

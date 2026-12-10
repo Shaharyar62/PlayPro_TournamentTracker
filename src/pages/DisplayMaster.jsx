@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   useDisplaySettings,
   DEFAULT_SETTINGS,
+  normalizeHexColor,
 } from "../hooks/useDisplaySettings";
 
 // ─── Slider config ────────────────────────────────────────────────────────────
@@ -245,7 +246,12 @@ const SLIDER_GROUPS = [
 
 function shownSettingValue(key, value) {
   if (typeof value !== "number" || !Number.isFinite(value)) return value;
-  if (key === "sponsorH" || key === "courtNameSize" || key === "fontSetScore") {
+  if (
+    key === "sponsorH" ||
+    key === "courtNameSize" ||
+    key === "fontSetScore" ||
+    key === "logoTeamSize"
+  ) {
     return Math.round(value);
   }
   if (key === "headerPaddingVw" || key === "marginHVw") {
@@ -253,6 +259,83 @@ function shownSettingValue(key, value) {
   }
   return value;
 }
+
+// ─── Sponsor strip colour ─────────────────────────────────────────────────────
+// Typed text stays local until it is a full colour code, so half-typed codes
+// never reach the screen.
+const SponsorColorCard = ({ value, onChange, disabled }) => {
+  const [draft, setDraft] = useState(value || "");
+  // Follow outside changes (reset, another device) but leave a code the user is still typing.
+  useEffect(() => {
+    setDraft((d) => (normalizeHexColor(d) === (value || "") ? d : value || ""));
+  }, [value]);
+  const typed = (text) => {
+    setDraft(text);
+    const color = normalizeHexColor(text);
+    if (color) onChange(color);
+    else if (text.trim() === "") onChange("");
+  };
+  const invalid = draft.trim() !== "" && !normalizeHexColor(draft);
+  return (
+    <div
+      className="md:col-span-2 rounded-xl p-5"
+      style={{ backgroundColor: "#161b22", border: "1px solid #30363d" }}
+    >
+      <h2 className="flex items-center gap-2 text-sm font-bold text-white mb-2 uppercase tracking-widest">
+        <span>🎨</span>
+        Sponsor Strip Color
+      </h2>
+      <p className="text-xs text-gray-500 mb-4 leading-relaxed">
+        Background of the sponsor strip (the bands above and below the logos).
+        Type a colour code such as #ffffff. Leave it empty to use the
+        tournament theme colour.
+      </p>
+      <div className="flex items-center gap-2">
+        <input
+          type="color"
+          value={normalizeHexColor(draft) || "#092619"}
+          disabled={disabled}
+          onChange={(e) => typed(e.target.value)}
+          aria-label="Pick sponsor strip colour"
+          className="w-10 h-10 rounded cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          style={{ border: "1px solid #30363d", backgroundColor: "#0d1117" }}
+        />
+        <input
+          type="text"
+          value={draft}
+          disabled={disabled}
+          placeholder="#ffffff"
+          onChange={(e) => typed(e.target.value)}
+          aria-label="Sponsor strip colour code"
+          className="w-36 px-3 py-2 rounded-lg text-sm font-mono disabled:opacity-40"
+          style={{
+            backgroundColor: "#0d1117",
+            color: "#e6edf3",
+            border: `1px solid ${invalid ? "#f85149" : "#30363d"}`,
+          }}
+        />
+        <button
+          type="button"
+          disabled={disabled || !value}
+          onClick={() => typed("")}
+          className="px-3 py-2 rounded-lg text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
+          style={{
+            backgroundColor: "#21262d",
+            color: "#8b949e",
+            border: "1px solid #30363d",
+          }}
+        >
+          Use theme colour
+        </button>
+        {invalid && (
+          <span className="text-xs" style={{ color: "#f85149" }}>
+            Use a code like #ffffff
+          </span>
+        )}
+      </div>
+    </div>
+  );
+};
 
 // ─── Single Slider Row ────────────────────────────────────────────────────────
 const SliderRow = ({ config, value, onChange, disabled }) => {
@@ -598,6 +681,11 @@ const DisplayMaster = () => {
               })}
             </div>
           </div>
+          <SponsorColorCard
+            value={settings.sponsorBarColor}
+            disabled={!slidersEnabled}
+            onChange={(color) => updateSetting("sponsorBarColor", color)}
+          />
           {SLIDER_GROUPS.map((group) => (
             <div
               key={group.label}

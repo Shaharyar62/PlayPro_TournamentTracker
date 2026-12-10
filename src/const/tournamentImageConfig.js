@@ -280,6 +280,15 @@ export const TOURNAMENT_IMAGES = {
     sponsor1: "pplSponsor",
     sponsor2: "pplSponsor2",
   },
+  "ppl-dec": {
+    leftLogo: "tapmad",
+    cupLogo: "ppllogo",
+    rightLogo: "playpronewwhite",
+    playproWhite: "playpronewwhite",
+    bg: "pplDecBg",
+    sponsor1: "pplDecSponsor1",
+    sponsor2: "pplDecSponsor1",
+  },
   "sind-club": {
     leftLogo: null,
     cupLogo: "sindClubCup",

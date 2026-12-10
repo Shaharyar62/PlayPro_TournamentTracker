@@ -871,6 +871,8 @@ export const TOURNAMENT_THEMES = {
 
 /** Category tournamentIds that should use a master theme (Score Table URLs) */
 const THEME_ALIASES = {
+  // PPL December copy: same colours as PPL, own images/sponsors
+  "ppl-dec": "premier-padel-league",
   264: 73,
   265: 73,
   266: 73,

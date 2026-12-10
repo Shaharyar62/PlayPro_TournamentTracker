@@ -2,7 +2,7 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  background: var(--color-sponsor-bar-bg, #092619);
+  background: var(--display-sponsor-bar-bg, var(--color-sponsor-bar-bg, #092619));
   padding: 10px 0;
 }
 
