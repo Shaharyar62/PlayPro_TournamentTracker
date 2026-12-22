@@ -380,6 +380,16 @@ export const TOURNAMENT_IMAGES = {
     sponsor2: null,
     sponsor3: null,
   },
+  gamenight2: {
+    leftLogo: "gamenightLeft",
+    cupLogo: "gamenight2Cup",
+    rightLogo: "playpronewwhite",
+    playproWhite: "playpronewwhite",
+    bg: "gamenight2Bg",
+    sponsor1: null,
+    sponsor2: null,
+    sponsor3: null,
+  },
   87: {
     leftLogo: "tapmad",
     cupLogo: "ppllogo",
