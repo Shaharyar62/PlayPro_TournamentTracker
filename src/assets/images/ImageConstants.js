@@ -210,6 +210,10 @@ import gamenightLeft from "./fix/gamenight-left.png";
 import gamenightCup from "./fix/gamenight-center.png";
 import gamenight2Bg from "./gamenight2-bg.png";
 import gamenight2Cup from "./fix/gamenight2-center.png";
+import laksonBg from "./lakson-bg.png";
+import laksonCup from "./fix/lakson-center.png";
+import laksonSponsor1 from "./fix/lakson-sponsor1.png";
+import laksonSponsor2 from "./fix/lakson-sponsor2.png";
 
 import igniteLeft from "./fix/ignite-left.png";
 import igniteCup from "./fix/ignite-center.png";
@@ -451,6 +455,10 @@ export const ALL_IMAGES = {
   gamenightCup,
   gamenight2Bg,
   gamenight2Cup,
+  laksonBg,
+  laksonCup,
+  laksonSponsor1,
+  laksonSponsor2,
   igniteLeft,
   igniteCup,
   igniteBg,
@@ -588,6 +596,10 @@ export const ImageConstants = {
   gamenightCup,
   gamenight2Bg,
   gamenight2Cup,
+  laksonBg,
+  laksonCup,
+  laksonSponsor1,
+  laksonSponsor2,
   kfcPadelBg,
   kfcPadelRight,
   kfcPadelLeft,

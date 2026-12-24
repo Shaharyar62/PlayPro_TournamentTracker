@@ -817,7 +817,7 @@ const TournamentStandings = () => {
                 <div className="pb-[90px] pt-[0px] grid grid-cols-1 gap-6 items-center">
                   <div className="col-span-1 text-center">
                     <div
-                      className="text-white font-bold mb-2"
+                      className="score-table-title text-white font-bold mb-2"
                       style={{
                         color: "var(--color-title-text)",
                         fontSize: "var(--display-score-table-category)",

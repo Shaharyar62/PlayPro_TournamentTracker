@@ -119,3 +119,173 @@
     0 4px 16px rgba(1, 15, 37, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
+
+/* Lakson Padel League — dark navy cards with lime headers (poster colours).
+   Scoped to .score-table-group so the shared card classes on other pages are untouched.
+   !important is only used where the page sets the value inline. */
+/* category name: plain white lettering with a short lime underline */
+[data-tournament-theme="lakson"] .score-table-title {
+  display: inline-block;
+  color: #ffffff !important;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: 0 4px 18px rgba(4, 14, 48, 0.45);
+}
+
+[data-tournament-theme="lakson"] .score-table-title::after {
+  content: "";
+  display: block;
+  width: 2.4em;
+  height: 5px;
+  margin: 0.12em auto 0;
+  border-radius: 999px;
+  background: #a6d03c;
+}
+
+/* navy with a lime edge: stays readable over both the blue and the lime ball */
+[data-tournament-theme="lakson"] .score-table-groups-tab {
+  background: #081a44;
+  color: #a6d03c;
+  border: 2px solid #a6d03c;
+  letter-spacing: 0.08em;
+}
+
+[data-tournament-theme="lakson"] .score-table-group .score-table-card {
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 16px;
+  box-shadow: 0 20px 44px rgba(3, 10, 36, 0.45);
+}
+
+/* group name bar: navy, with one lime line under it (same as the live court cards) */
+[data-tournament-theme="lakson"] .score-table-group .score-table-card > .score-table-card-header--title:first-child {
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+  background: linear-gradient(180deg, #123a9c 0%, #081a44 100%);
+  border-bottom: none;
+  box-shadow: inset 0 -3px 0 #a6d03c;
+}
+
+[data-tournament-theme="lakson"] .score-table-group .score-table-card > .score-table-card-header--title:first-child::after {
+  display: none;
+}
+
+[data-tournament-theme="lakson"] .score-table-group .score-table-card > .score-table-card-header--title:first-child h2 {
+  /* group name is the main label: a step larger than the column names */
+  font-size: calc(var(--display-score-table-header) * 1.3) !important;
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+[data-tournament-theme="lakson"] .score-table-group .score-table-card > .score-table-card-header--title:first-child svg {
+  color: #a6d03c;
+}
+
+/* column names: quiet grey-blue strip */
+[data-tournament-theme="lakson"] .score-table-group .score-table-card-header--cols {
+  background: #e6edfb;
+  color: #123a9c;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  box-shadow: inset 0 -1px 0 rgba(8, 26, 68, 0.1);
+}
+
+[data-tournament-theme="lakson"] .score-table-group .score-table-card-header--cols th {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  font-weight: 800;
+}
+
+[data-tournament-theme="lakson"] .score-table-group .score-table-card-body--glass {
+  background: #ffffff !important;
+}
+
+/* team rows: plain white; the two qualifying places are marked by the lime edge and chip only.
+   !important because the page sets row background and border inline. */
+[data-tournament-theme="lakson"] .score-table-group tbody tr {
+  background: #ffffff !important;
+  border-left: 5px solid transparent !important;
+}
+
+[data-tournament-theme="lakson"] .score-table-group tbody tr:nth-child(-n + 2) {
+  border-left-color: #a6d03c !important;
+}
+
+[data-tournament-theme="lakson"] .score-table-group tbody tr + tr td {
+  border-top: 1px solid rgba(8, 26, 68, 0.08);
+}
+
+[data-tournament-theme="lakson"] .score-table-group tbody td {
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+  color: #081a44;
+}
+
+/* every second row very lightly tinted so long groups are easy to follow */
+[data-tournament-theme="lakson"] .score-table-group tbody tr:nth-child(even) {
+  background: #f5f8fe !important;
+}
+
+/* the two qualifying rows: a short, soft lime fade beside the lime edge (after the zebra rule so row 2 keeps it) */
+[data-tournament-theme="lakson"] .score-table-group tbody tr:nth-child(1) {
+  background: linear-gradient(90deg, rgba(166, 208, 60, 0.2) 0%, rgba(166, 208, 60, 0) 18%), #ffffff !important;
+}
+
+[data-tournament-theme="lakson"] .score-table-group tbody tr:nth-child(2) {
+  background: linear-gradient(90deg, rgba(166, 208, 60, 0.2) 0%, rgba(166, 208, 60, 0) 18%), #f5f8fe !important;
+}
+
+[data-tournament-theme="lakson"] .score-table-group .score-table-team-name {
+  font-weight: 700;
+}
+
+/* PD sits on a faint blue band as the deciding column (number colours are left as they are) */
+[data-tournament-theme="lakson"] .score-table-group tbody td:nth-child(8) {
+  background: rgba(10, 71, 196, 0.07);
+}
+
+/* L column: calm slate instead of a column of red zeros; a negative PD stays red */
+[data-tournament-theme="lakson"] .score-table-group tbody td.text-red-600 {
+  color: #5b6788;
+}
+
+[data-tournament-theme="lakson"] .score-table-group tbody td.text-red-500 {
+  color: #d92d2d;
+}
+
+/* rank: the same plain bold number on every row (the lime edge already marks the top two) */
+[data-tournament-theme="lakson"] .score-table-group tbody td:first-child {
+  padding-left: 0.8rem;
+}
+
+[data-tournament-theme="lakson"] .score-table-group tbody td:first-child > div {
+  width: 1.7em;
+  font-size: 1.45em;
+  font-weight: 800;
+  text-align: center;
+  color: #081a44 !important;
+}
+
+/* legend bar: same soft blue as the column strip, so the rows sit between two matching bands */
+[data-tournament-theme="lakson"] .score-table-group .score-table-card > .score-table-card-header--title:last-child {
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+  background: #e6edfb;
+  border-bottom: none;
+  box-shadow: inset 0 1px 0 rgba(8, 26, 68, 0.1);
+}
+
+[data-tournament-theme="lakson"] .score-table-group .score-table-card > .score-table-card-header--title:last-child::after {
+  display: none;
+}
+
+[data-tournament-theme="lakson"] .score-table-group .score-table-card > .score-table-card-header--title:last-child span {
+  color: #5b6788;
+}
+
+[data-tournament-theme="lakson"] .score-table-group .score-table-card > .score-table-card-header--title:last-child svg {
+  color: #7fa51f;
+}

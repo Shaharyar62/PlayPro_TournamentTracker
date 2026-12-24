@@ -390,6 +390,15 @@ export const TOURNAMENT_IMAGES = {
     sponsor2: null,
     sponsor3: null,
   },
+  lakson: {
+    leftLogo: "premier-white",
+    cupLogo: "laksonCup",
+    rightLogo: "playpronewwhite",
+    playproWhite: "playpronewwhite",
+    bg: "laksonBg",
+    sponsor1: "laksonSponsor1",
+    sponsor2: "laksonSponsor2",
+  },
   87: {
     leftLogo: "tapmad",
     cupLogo: "ppllogo",
