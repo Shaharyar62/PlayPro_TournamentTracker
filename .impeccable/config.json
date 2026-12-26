@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/assets/css/score-table.css"
+        ],
+        "createdAt": "2026-12-24T09:54:10.874Z",
+        "reason": "user confirmed: asked to keep the Lakson group header (navy bar with lime underline) exactly as it was and called it perfect; it is a full-width underline on a header bar, not a side tab"
+      }
+    ]
+  }
+}

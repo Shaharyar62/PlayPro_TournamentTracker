@@ -59,6 +59,7 @@ import Mmi3 from "./pages/Mmi3";
 import GameNight from "./pages/GameNight";
 import GameNight2 from "./pages/GameNight2";
 import LaksonPadelLeague from "./pages/LaksonPadelLeague";
+import SportsNight from "./pages/SportsNight";
 import Ignite from "./pages/Ignite";
 import MultiClub from "./pages/MultiClub";
 import PadAzadiCup from "./pages/PadAzadiCup";
@@ -154,6 +155,7 @@ function App() {
                 <Route path="game-night" element={<GameNight />} />
                 <Route path="game-night-2" element={<GameNight2 />} />
                 <Route path="lakson-padel-league" element={<LaksonPadelLeague />} />
+                <Route path="sports-night" element={<SportsNight />} />
                 <Route path="ignite" element={<Ignite />} />
                 <Route path="multiclub" element={<MultiClub />} />
                 <Route path="pad-azadi-cup" element={<PadAzadiCup />} />

@@ -30,6 +30,9 @@ export const DEFAULT_SETTINGS = {
   pairLayout: "horizontal",
   // Sponsor strip background. "" keeps the tournament theme colour.
   sponsorBarColor: "",
+  // Team logos per screen. These defaults are how the screens behaved before the switches existed.
+  teamLogosMultiLive: "show",
+  teamLogosScoreTable: "hide",
 };
 
 export function mergeSettings(settings) {
@@ -54,6 +57,7 @@ export function mergeSettings(settings) {
   }
   merged.pairLayout = unpackPairLayout(merged.fontSetScore);
   merged.sponsorBarColor = unpackSponsorColor(merged.logoTeamSize);
+  Object.assign(merged, unpackTeamLogos(merged.logoCupH));
   return merged;
 }
 
@@ -82,6 +86,27 @@ function packSponsorColor(settings) {
   next.logoTeamSize = color
     ? base + (parseInt(color.slice(1), 16) + 1) / 1e8
     : base;
+  return next;
+}
+
+// Team logo switches ride as thousandths on cup logo height (275.002px still
+// renders as 275px): +0.001 hides them on multi-court live, +0.002 shows them
+// on the score table. An integer keeps both screens as they always were.
+function unpackTeamLogos(logoCupH) {
+  const ok = typeof logoCupH === "number" && Number.isFinite(logoCupH);
+  const code = ok ? Math.round((logoCupH - Math.round(logoCupH)) * 1000) : 0;
+  return {
+    teamLogosMultiLive: code === 1 || code === 3 ? "hide" : "show",
+    teamLogosScoreTable: code === 2 || code === 3 ? "show" : "hide",
+  };
+}
+
+function packTeamLogos(settings) {
+  const next = { ...settings };
+  const code =
+    (next.teamLogosMultiLive === "hide" ? 1 : 0) +
+    (next.teamLogosScoreTable === "show" ? 2 : 0);
+  next.logoCupH = Math.round(next.logoCupH) + code / 1000;
   return next;
 }
 
@@ -134,7 +159,7 @@ function unpackScoreTableSizes(sponsorH) {
 }
 
 export function packScoreTableSizes(settings) {
-  return packSponsorColor(packAllButSponsorColor(settings));
+  return packSponsorColor(packTeamLogos(packAllButSponsorColor(settings)));
 }
 
 function packAllButSponsorColor(settings) {
@@ -244,7 +269,17 @@ export function applySettings(settings) {
   root.style.setProperty("--display-player-name-size", s.fontPlayerName + "px");
   root.style.setProperty("--font-3xl", s.fontHeaderLabel + "px");
   root.style.setProperty("--display-logo-header-h", s.logoHeaderH + "px");
-  root.style.setProperty("--display-logo-cup-h", s.logoCupH + "px");
+  root.style.setProperty("--display-logo-cup-h", Math.round(s.logoCupH) + "px");
+  if (s.teamLogosMultiLive === "hide") {
+    root.dataset.multiTeamLogos = "hide";
+  } else {
+    delete root.dataset.multiTeamLogos;
+  }
+  if (s.teamLogosScoreTable === "show") {
+    root.dataset.scoreTableTeamLogos = "show";
+  } else {
+    delete root.dataset.scoreTableTeamLogos;
+  }
   root.style.setProperty(
     "--display-logo-team-size",
     Math.round(s.logoTeamSize) + "px",

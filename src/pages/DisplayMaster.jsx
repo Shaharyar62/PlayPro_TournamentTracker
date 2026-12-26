@@ -89,7 +89,7 @@ const SLIDER_GROUPS = [
       },
       {
         key: "logoTeamSize",
-        label: "Team Logo Size (scoreboard)",
+        label: "Team Logo Size (scoreboard & score table)",
         unit: "px",
         min: 30,
         max: 1000,
@@ -250,7 +250,8 @@ function shownSettingValue(key, value) {
     key === "sponsorH" ||
     key === "courtNameSize" ||
     key === "fontSetScore" ||
-    key === "logoTeamSize"
+    key === "logoTeamSize" ||
+    key === "logoCupH"
   ) {
     return Math.round(value);
   }
@@ -680,6 +681,55 @@ const DisplayMaster = () => {
                 );
               })}
             </div>
+          </div>
+          <div
+            className="md:col-span-2 rounded-xl p-5"
+            style={{
+              backgroundColor: "#161b22",
+              border: "1px solid #30363d",
+            }}
+          >
+            <h2 className="flex items-center gap-2 text-sm font-bold text-white mb-2 uppercase tracking-widest">
+              <span>🛡️</span>
+              Team Logos
+            </h2>
+            <p className="text-xs text-gray-500 mb-4 leading-relaxed">
+              Show or hide the logo beside each team name. Each screen has its
+              own switch. Size is the Team Logo Size slider under Logo Sizes.
+            </p>
+            {[
+              ["teamLogosMultiLive", "Multi Court Live"],
+              ["teamLogosScoreTable", "Score Table"],
+            ].map(([key, screen]) => (
+              <div key={key} className="flex items-center gap-2 mb-2">
+                <span className="w-36 text-sm font-semibold text-gray-200">
+                  {screen}
+                </span>
+                {[
+                  ["show", "Show"],
+                  ["hide", "Hide"],
+                ].map(([value, label]) => {
+                  const selected = settings[key] === value;
+                  return (
+                    <button
+                      key={value}
+                      type="button"
+                      disabled={!slidersEnabled}
+                      aria-pressed={selected}
+                      onClick={() => updateSetting(key, value)}
+                      className="px-4 py-2 rounded-lg text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
+                      style={{
+                        backgroundColor: selected ? "#1e2d0e" : "#21262d",
+                        color: selected ? "#aacb32" : "#8b949e",
+                        border: `1px solid ${selected ? "#aacb32" : "#30363d"}`,
+                      }}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
           </div>
           <SponsorColorCard
             value={settings.sponsorBarColor}

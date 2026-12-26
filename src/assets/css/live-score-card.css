@@ -321,6 +321,11 @@ html[data-multi-pair="vertical"]
   box-shadow: none;
 }
 
+/* Display Master "Team Logos": hidden on the multi-court live screen only */
+html[data-multi-team-logos="hide"] .multi-live-team-logo {
+  display: none;
+}
+
 .live-score-team-logo {
   object-fit: contain;
   width: var(--display-logo-team-size);

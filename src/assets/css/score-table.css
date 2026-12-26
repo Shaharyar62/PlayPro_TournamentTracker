@@ -110,6 +110,30 @@
   line-height: 1.15;
 }
 
+/* Display Master "Team Logos" set to Show for the score table: logos sit in their own grid column so
+   names stay aligned. Size comes from "Team Logo Size", capped at twice the name size: displays often
+   carry a huge saved value (390px) meant for live scoreboards. The column's minimum is 0, so on a
+   tight table the logo shrinks instead of pushing the card wider. */
+html[data-score-table-team-logos="show"] .score-table-group .score-table-team {
+  display: grid;
+  grid-template-columns: minmax(0, min(var(--display-logo-team-size, 1.35em), 2em)) minmax(min-content, 1fr);
+  gap: 0.4em;
+}
+
+html[data-score-table-team-logos="show"] .score-table-group .score-table-team-flag.teamlogo {
+  display: block;
+  grid-column: 1;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+html[data-score-table-team-logos="show"] .score-table-group .score-table-team-name {
+  grid-column: 2;
+  text-align: left;
+}
+
 .score-table-groups-tab {
   background: var(
     --color-score-table-card-header-bg,
@@ -199,6 +223,12 @@
   font-weight: 800;
 }
 
+/* number columns: tighter side padding so the team column has room for the logo at large font sizes */
+[data-tournament-theme="lakson"] .score-table-group .score-table-card-header--cols th:nth-child(n + 3) {
+  padding-left: 0.65rem;
+  padding-right: 0.65rem;
+}
+
 [data-tournament-theme="lakson"] .score-table-group .score-table-card-body--glass {
   background: #ffffff !important;
 }
@@ -242,6 +272,11 @@
   font-weight: 700;
 }
 
+/* multiply blends each team logo's white square into the tinted rows */
+[data-tournament-theme="lakson"] .score-table-group .score-table-team-flag.teamlogo {
+  mix-blend-mode: multiply;
+}
+
 /* PD sits on a faint blue band as the deciding column (number colours are left as they are) */
 [data-tournament-theme="lakson"] .score-table-group tbody td:nth-child(8) {
   background: rgba(10, 71, 196, 0.07);
@@ -262,7 +297,7 @@
 }
 
 [data-tournament-theme="lakson"] .score-table-group tbody td:first-child > div {
-  width: 1.7em;
+  width: 1.2em; /* narrower than before: the saved width pays for the team logo */
   font-size: 1.45em;
   font-weight: 800;
   text-align: center;

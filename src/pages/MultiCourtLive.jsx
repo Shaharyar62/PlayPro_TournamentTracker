@@ -584,7 +584,7 @@ const SingleCourtDisplay = ({
                       <img
                         src={team.logo}
                         alt=""
-                        className="live-score-team-logo"
+                        className="live-score-team-logo multi-live-team-logo"
                       />
                     )}
                     <div className="live-score-player-names">
